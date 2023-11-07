@@ -11,25 +11,28 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </head>
-
+<?php 
+    if (!isset($_COOKIE['admin_account_info'])) {
+        header("Location: admin_login.php");
+        die();
+    }
+?>
 <body>
     <!-- Navigation-->
-    <div id="navbar-container"><?php include("../sharedcode/nav.php"); ?></div>
-<b>Accounts Management: Add a User</b>
-<form action=""> <!-- requires php file to save info to database-->
-    <label for="username">Account Name:</label><br>
-    <input type="email" id="username" name="username"><br>
-    <label for="pwd">Account Password:</label><br>
-    <input type="password" id="pwd" name="pwd"><br><br>
-    <p>Account Type:</p>
-        <input type="radio" id="manager" name="acct_type" value="Manager">
-        <label for="manager">Manager</label><br>
-        <input type="radio" id="customer" name="acct_type" value="Customer">
-        <label for="customer">Customer</label><br>
-    <input type="submit" value="Submit">
-</form>
+    <div id="navbar-container"><?php include("../sharedcode/admin_nav.php"); ?></div>
+    <br>
+    <div class="text-center">
+        <h2><b>Account Management</b></h2><br>
+        <h3><u>Employee Accounts</u></h3><br>
+        <div id="manager_accounts" style="margin-left:15%; margin-right:15%;">Display employee accounts here</div><br>
+        <a class="btn btn-outline-dark" href="admin_manager_registration.php">
+            Create employee account
+            <i class="bi bi-person-plus-fill" style="margin-left:5px"></i>
+        </a>
+    </div>
 
     <!-- Scripts -->
     <script src="../sharedcode/scripts.js"></script>
+    <script src="../_js/admin.js"></script>
 </body>
 </html>

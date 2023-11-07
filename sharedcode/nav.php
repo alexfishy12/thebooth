@@ -1,7 +1,7 @@
 <!-- Navigation-->
 <nav class="navbar navbar-expand-lg navbar-light bg-light">
     <div class="container px-4 px-lg-5">
-        <a class="navbar-brand" href="main_page.html">The Booth Demo Site</a>
+        <a class="navbar-brand" href="main_page.php">The Booth Demo Site</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
@@ -22,7 +22,7 @@
                     $first_name = $account_info['first_name'];
                     $last_name = $account_info['last_name'];
                     echo <<<HTML
-                        <a href="customer_account_page.html" class="text-decoration-none" style="margin-right:10px;">
+                        <a href="customer_account.php" class="text-decoration-none" style="margin-right:10px;">
                             $first_name $last_name
                             <i class="bi bi-person-circle"></i>
                         </a>
@@ -30,7 +30,7 @@
                 }
                 else {
                     echo <<<HTML
-                        <a href="customer_login.html" class="text-decoration-none" style="margin-right:10px;">
+                        <a href="customer_login.php" class="text-decoration-none" style="margin-right:10px;">
                             Login
                             <i class="bi bi-person-circle"></i>
                         </a>
