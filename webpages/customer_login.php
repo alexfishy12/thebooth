@@ -16,26 +16,27 @@
 <body>
     <!-- Navigation-->
     <div id="navbar-container"><?php include("../sharedcode/nav.php"); ?></div>
-    
-    <div class="container px-4 px-lg-5 mt-5">
-        <div class="text-center">
-            <div id="sign_in_form">
-                <b>Sign-In</b>
-                <form id="login"> <!-- requires php file to save info to database-->
-                    <label for="email">Email:</label><br>
-                    <input type="email" id="email" name="email"><br>
-                    <label for="password">Password:</label><br>
-                    <input type="password" id="password" name="password"><br><br>
-                    <input type="submit" value="Submit">
-                </form>
-                <span class="error" id="error_message"></span><br>
-                Don't have an account? <a href="customer_registration.php">Sign up here!</a>
-            </div>
-            <div id="success_message"></div>
+    <br>   
+    <div class="text-center">
+        <h2><b>Customer Login</b></h2><br>
+        <div id="sign_in_form">
+            <form id="customer_login"> <!-- requires php file to save info to database-->
+                <label for="email">Email:</label><br>
+                <input type="email" id="email" name="email"><br>
+                <label for="password">Password:</label><br>
+                <input type="password" id="password" name="password"><br><br>
+                <input type="submit" value="Submit">
+            </form>
+            <span class="error" id="error_message"></span><br>
+            Don't have an account? <a href="customer_registration.php">Sign up here!</a>
+            <br><br>
+            <a href="manager_login.php">Staff Login</a>
+            <a href="admin_login.php">Admin Login</a>
         </div>
-    </div>    
+        <div id="success_message"></div>
+    </div>  
     <!-- Scripts -->
     <script src="../sharedcode/scripts.js"></script>
-    <script src="account.js"></script>
+    <script src="../_js/account.js"></script>
 </body>
 </html>
