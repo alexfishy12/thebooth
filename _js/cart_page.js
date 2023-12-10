@@ -6,9 +6,15 @@ $(document).ready(function() {
     if (!document.cookie.includes('customer_account_info=')) {
         return;
     }
-
+    
+    cart_buttons_disabled(true);
     load_cart_list();
     update_cart_subtotal();
+
+    // check if user clicks checkout button
+    $("button#button_checkout").click(function() {
+        window.location.href = "customer_checkout.php";
+    });
 });
 
 function load_cart_list() {
@@ -17,10 +23,10 @@ function load_cart_list() {
     // check if cart is empty
     if (cart.length == 0) {
         $("#cart_list").html("<div class='text-muted'>Your cart is empty</div>");
-        cart_buttons_enabled(false);
+        cart_buttons_disabled(true);
         return;
     }
-    cart_buttons_enabled(true);
+    cart_buttons_disabled(false);
 
     cart_subtotal = 0;
     cart_item_count = 0;
@@ -52,10 +58,9 @@ function load_cart_list() {
     });
 }
 
-function cart_buttons_enabled(bool) {
-    console.log("Buttons enabled: " + bool)
-    $("button#checkout").prop("disabled", bool);
-    $("button#clear_cart").prop("disabled", bool);
+function cart_buttons_disabled(bool) {
+    $("#button_checkout").prop("disabled", bool);
+    $("#button_empty_cart").prop("disabled", bool);
 }
 
 function update_cart_subtotal() {
@@ -74,7 +79,7 @@ function update_cart_subtotal() {
         cart_subtotal += parseFloat(item.price * item.quantity);
         cart_item_count += parseInt(item.quantity);
     });
-    $("#cart_subtotal").html("Cart subtotal (" + cart_item_count + " items): $" + cart_subtotal);
+    $("#cart_subtotal").html("Cart subtotal (" + cart_item_count + " items): <strong>$" + cart_subtotal + "</strong>");
 }
 
 function parse_product_data(db_data, cart_data) {
@@ -96,12 +101,23 @@ function generate_cart_item(db_data, cart_data) {
     const color = db_data.colors.find(c => c.id == cart_data.color)?.color || 'Unknown Color';
     const size = db_data.sizes.find(s => s.id == cart_data.size)?.size || 'Unknown Size';
 
+    var image_src = "";
+    // if product doesn't have any images
+    if (db_data.images.length == 0 || db_data.images[0].image_og == null) {
+        image_src = get_placeholder_img(db_data);
+    }
+    else {
+        image_src = "../__uploads/product_images/" + cart_data.id + "/" + db_data.images[0].image_og;
+    }
+
     // Generate the HTML card
     const cardHtml = `
         <div class="card mb-3" id="cart_card_${db_data.id}">
             <div class="row g-0">
-                <div class="card-header col-md-2">
-                    <img src="${db_data.images[0].image_og}" alt="${db_data.name}">
+                <div class="card-header col-md-2 d-flex align-items-center justify-content-center">
+                    <div class="cart-thumbnail">
+                        <img src="${image_src}" alt="${db_data.name}">
+                    </div>
                 </div>
                 <div class="col">
                     <div class="card-body">
@@ -116,7 +132,7 @@ function generate_cart_item(db_data, cart_data) {
                                 </small>
                                 </p>
                                 <div class="row">
-                                    <div class="col-md-3">
+                                    <div class="col-auto">
                                         <div class='input-group' style="width: fit-content;">
                                             <span class='input-group-text'>Qty</span>
                                             <input type='number' class='form-control' value='${cart_data.quantity}' min='1' max='99' onchange='update_cart_product_quantity(${db_data.id}, this.value)'>
@@ -127,11 +143,9 @@ function generate_cart_item(db_data, cart_data) {
                                     </div>
                                 </div>
                             </div>
-                            <div class="col w-100">
-                                <div class="row text-end">
-                                    <div class="col">
-                                        <h3>$${cart_data.price}</h3>
-                                    </div>    
+                            <div class="col-auto text-end">
+                                <div class="row">
+                                    <h3>$${cart_data.price}</h3>
                                 </div>
                             </div>
                         </div>
@@ -154,6 +168,5 @@ function remove_from_cart(product_id) {
         cart.splice(index, 1);
     }
     update_cart_cookie(cart);
-    update_cart_subtotal();
-    $("#cart_card_" + product_id).remove();
+    window.location.reload();
 }
