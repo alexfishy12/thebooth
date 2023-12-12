@@ -4,6 +4,6 @@
     }
     $dbuser = "***REMOVED***";
     $dbpass = "***REMOVED***";
-    $dbname = "store_template";
+    $dbname = "the_booth";
     $dbserver = "***REMOVED***";
 ?>
