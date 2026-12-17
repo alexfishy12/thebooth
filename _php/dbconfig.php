@@ -2,8 +2,8 @@
     if (!defined("IN_CODE")){
         die("Not an entry point.");
     }
-    $dbuser = "***REMOVED***";
-    $dbpass = "***REMOVED***";
-    $dbname = "store_template";
-    $dbserver = "***REMOVED***";
+    $dbuser = getenv("DB_USER") ?: "booth";
+    $dbpass = getenv("DB_PASSWORD") ?: "";
+    $dbname = getenv("DB_NAME") ?: "store_template";
+    $dbserver = getenv("DB_HOST") ?: "localhost";
 ?>
